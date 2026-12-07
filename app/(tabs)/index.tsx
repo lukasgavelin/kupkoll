@@ -1,6 +1,5 @@
-import { useNavigation } from '@react-navigation/native';
 import { useEffect, useMemo, useState } from 'react';
-import { router } from 'expo-router';
+import { router, useNavigation } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 
 import { BloomInsightsCard } from '@/components/feature/BloomInsightsCard';

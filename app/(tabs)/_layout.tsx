@@ -1,13 +1,13 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Tabs } from 'expo-router';
-import { View } from 'react-native';
+import { type ColorValue, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { FloatingTabBarProvider } from '@/store/FloatingTabBarContext';
 import { useTheme } from '@/store/ThemeContext';
 
-function TabIcon({ name, color, focused }: { name: keyof typeof Ionicons.glyphMap; color: string; focused: boolean }) {
-  return <Ionicons color={color} name={name} size={focused ? 22 : 20} />;
+function TabIcon({ name, color, focused }: { name: keyof typeof Ionicons.glyphMap; color: ColorValue; focused: boolean }) {
+  return <Ionicons color={typeof color === 'string' ? color : undefined} name={name} size={focused ? 22 : 20} />;
 }
 
 export default function TabsLayout() {

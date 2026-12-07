@@ -1,5 +1,5 @@
-import { ReactNode, useEffect, useMemo, useRef } from 'react';
-import { useIsFocused } from '@react-navigation/native';
+import { ComponentRef, ReactNode, useEffect, useMemo, useRef } from 'react';
+import { useIsFocused } from 'expo-router';
 import { KeyboardAvoidingView, Platform, ScrollView, StyleProp, StyleSheet, View, ViewStyle } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -18,7 +18,7 @@ export function Screen({ children, scroll = true, contentStyle, resetScrollOnFoc
   const theme = useTheme();
   const floatingTabBarSpacing = useFloatingTabBarSpacing();
   const isFocused = useIsFocused();
-  const scrollViewRef = useRef<ScrollView>(null);
+  const scrollViewRef = useRef<ComponentRef<typeof ScrollView>>(null);
   const hasBeenFocusedRef = useRef(false);
   const styles = useMemo(() => createStyles(theme, floatingTabBarSpacing), [theme, floatingTabBarSpacing]);
 
